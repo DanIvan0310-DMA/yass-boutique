@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yass Boutique — Inventario</title><style>
+<title>Yass Boutique — Inventario</title><meta name="theme-color" content="#f8cdd5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fff5f7;color:#2b1a1e}
 header{background:#f8cdd5;padding:16px;text-align:center}header img{width:min(420px,92%);border-radius:14px}
 .wrap{max-width:760px;margin:auto;padding:16px}.estado{background:#fff;border:1px solid #f0c4ce;border-radius:12px;padding:12px;margin:12px 0}
@@ -34,4 +34,5 @@ function vender(id){const x=db.items.find(i=>i.id===id);const m=prompt('¿En cu�
 function agregar(){const nombre=prompt('Nombre de la prenda');if(!nombre)return;const talla=prompt('Talla (puede dejarlo vacío)')||'';const cantidad=Number(prompt('¿Cuántas llegaron?','1'))||1;const item={id:Date.now(),nombre,talla,cantidad};db.items.unshift(item);db.pendientes.push({tipo:'alta',item,cuando:new Date().toISOString()});guardar();render();}
 async function exportar(){const texto=JSON.stringify(db,null,2);const file=new File([texto],'respaldo-yass-boutique.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Respaldo Yass Boutique'});db.pendientes=[];guardar();render();}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto],{type:'application/json'}));a.download=file.name;a.click();}}
 document.getElementById('buscar').addEventListener('input',render);addEventListener('online',estado);addEventListener('offline',estado);render();
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script></body></html>
